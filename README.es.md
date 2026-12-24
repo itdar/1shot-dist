@@ -129,7 +129,7 @@ Los datos solo están en el Llavero del Mac de cada usuario. 1shot no tiene serv
 
 | Método | Destino | Funcionamiento |
 |---|---|---|
-| **Llavero de iCloud (recomendado)** | Mac con el mismo ID de Apple | Apple lo transfiere automáticamente (cifrado de extremo a extremo). En cada Mac, actívalo una vez en Ajustes > Ubicación de almacenamiento. |
+| **Llavero de iCloud (recomendado)** | Mac con el mismo ID de Apple | Apple lo transfiere automáticamente (cifrado de extremo a extremo). Está activado de forma predeterminada. Para desactivarlo, usa Ajustes > Ubicación de almacenamiento. |
 | Archivo de almacén cifrado (`1shot sync`) | Si no usas iCloud, o Mac con otro ID de Apple | Coloca un único archivo cifrado en una carpeta o en un repositorio git. Una herramienta de sincronización de carpetas o git se encarga de transferirlo. |
 
 El archivo de almacén cifrado no es una sincronización en tiempo real.

@@ -4,7 +4,7 @@ English · [한국어](PRIVACY.ko.md)
 
 > This English text is a translation of the Korean original ([PRIVACY.ko.md](PRIVACY.ko.md)).
 
-Effective date: 2026-11-05 · Applies to: the 1shot app and the `1shot` command line tool
+Effective date: 2026-12-24 · Applies to: the 1shot app and the `1shot` command line tool
 
 ## 1. Information we collect
 
@@ -28,7 +28,7 @@ Effective date: 2026-11-05 · Applies to: the 1shot app and the `1shot` command 
 ## 3. Information sent out
 
 - **Update check (optional):** Up to once a day, 1shot asks `api.github.com` for the latest release data. The request header contains only the app name and version (`1shot/<version>`). The GitHub privacy policy applies. You can turn it off in Settings.
-- **iCloud Keychain (optional, off by default):** When on, 1shot copies entries and passwords to Apple iCloud Keychain. They sync to the devices on the same Apple Account. If you turn it off, 1shot keeps a copy on this Mac and keeps the iCloud copies. Apple end-to-end encryption and the Apple privacy policy apply.
+- **iCloud Keychain (on by default):** A new install uses iCloud Keychain. The app moves the data that an older version kept on this Mac to iCloud when it starts, after Touch ID. When on, 1shot copies entries and passwords to Apple iCloud Keychain. They sync to the devices on the same Apple Account. If you turn it off, 1shot keeps a copy on this Mac and keeps the iCloud copies. Apple end-to-end encryption and the Apple privacy policy apply.
 - **Sync between devices (optional):** 1shot writes an encrypted vault file (`1shot-vault.age`) to a folder that you choose. If that folder is a git repository, 1shot pushes to your git remote. The vault file is encrypted with your sync password (age, scrypt). The 1shot developer does not access this file.
 - 1shot sends nothing else.
 

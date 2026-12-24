@@ -13,7 +13,7 @@ brew install --cask itdar/tap/1shot
 - This installs `/Applications/1shot.app` (the management UI) and the `1shot` command.
 - Requirements: Apple Silicon, macOS 14 or later
 - The app has a Developer ID signature and Apple notarization.
-- 1shot stores passwords and entries in an **app-only secure keychain**. Other programs cannot read or change them. In Settings, you can turn on **Sync through iCloud Keychain**.
+- 1shot stores passwords and entries in an **app-only secure keychain**. Other programs cannot read or change them. By default, 1shot syncs them through **iCloud Keychain** with the Macs on the same Apple Account. You can turn this off in Settings.
 - Accessibility permission is necessary for the app that runs `1shot fill` (Terminal, iTerm, the app that runs your agent), for 1shot, and for 1shot-cli. Location: System Settings > Privacy & Security > Accessibility
 
 **Direct download:** Download `1shot-<version>.dmg` from [Releases](https://github.com/itdar/1shot-dist/releases/latest).
@@ -329,7 +329,11 @@ entries:
 
 ## Sync between devices
 
-**Macs with the same Apple ID:** Turn on **Sync through iCloud Keychain** in the first-launch guide or in Settings > Storage. Read the next section before you turn it on.
+**Macs with the same Apple ID:** iCloud Keychain sync is the default. A new install of 1shot starts in iCloud mode. To keep the data on this Mac only, turn off **Sync through iCloud Keychain** in Settings > Storage.
+
+**Upgrade from an older version.** The data that an older version kept on this Mac stays on this Mac. When the app starts, it shows a Touch ID prompt. If you confirm, 1shot moves the data to iCloud. If iCloud has another value for an ID, 1shot moves nothing and shows those IDs. Then turn on iCloud yourself in Settings > Storage (see "Turn on" below). If you cancel, the app asks again at the next start. To keep the data on this Mac only, click **Keep on This Mac Only** in Settings > Storage, or run `1shot store icloud off`. Until the move, 1shot uses the data of this Mac. During the move, other 1shot commands can fail for a short time with "not stored". If this occurs, run them again.
+
+**One at a time.** Commands that change data (add, delete, import, storage change, sync) run one at a time. If another command waits for Touch ID or git, a command waits up to 60 seconds, then fails. Automatic sync does not wait and runs again later. Typing (`fill`, `auto`) and terminal passwords do not wait.
 
 **How iCloud mode works.** Each item has an iCloud copy and a copy for this Mac. 1shot uses the copy that matches the current mode.
 
@@ -337,7 +341,7 @@ entries:
 2. Turn off: 1shot copies the iCloud items to this Mac. Then 1shot sets the mode and keeps the iCloud copies. After that, this Mac ignores iCloud changes. Other Macs keep their iCloud copies.
 3. To remove items from iCloud, delete them on a Mac that is in iCloud mode. A delete in iCloud deletes the item on every Mac.
 4. If the change stops halfway, the old mode stays. Run the command again to finish.
-5. **Delete All Data** (`1shot reset`) with iCloud on deletes on every Mac. With iCloud off, it deletes only the data of this Mac, and the iCloud copies stay for the other Macs.
+5. **Delete All Data** (`1shot reset`) with iCloud on deletes on every Mac. With iCloud off, it deletes only the data of this Mac, and the iCloud copies stay for the other Macs. In both cases the mode setting stays. If you delete before the move and iCloud copies stay, 1shot sets this-Mac mode.
 6. The keychain reads fail while the Mac is locked. Automatic sync then fails and runs again later.
 
 **Other cases:** Use the wizard in Settings > Sync Between Devices. On the first Mac, click **Start new…** (pick a folder, keep the recovery code). On the other Macs, click **Join sync from another Mac…** (same folder, the recovery code). After that, 1shot uploads and downloads automatically. When you join, Touch ID asks once each for setup, download and the first upload. The **Copy** button for the recovery code puts it only on the clipboard of this Mac and clears it after 30 seconds.

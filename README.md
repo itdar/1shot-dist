@@ -131,7 +131,7 @@ Data stays only in each user's Mac Keychain. 1shot has no server. To use the dat
 
 | Method | For | How it works |
 |---|---|---|
-| **iCloud Keychain (recommended)** | Macs with the same Apple account | Apple moves the data automatically (end-to-end encrypted). On each Mac, turn it on once in Settings > Storage. |
+| **iCloud Keychain (recommended)** | Macs with the same Apple account | Apple moves the data automatically (end-to-end encrypted). It is on by default. To turn it off, use Settings > Storage. |
 | Encrypted vault file (`1shot sync`) | When you do not use iCloud, or Macs with different Apple accounts | Puts one encrypted file in a folder or a git repository. A folder sync tool or git moves the file. |
 
 The encrypted vault file is not real-time sync.

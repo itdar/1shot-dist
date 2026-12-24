@@ -129,7 +129,7 @@ Die Daten liegen nur im Schlüsselbund des Macs jedes Benutzers. 1shot hat keine
 
 | Methode | Ziel | Funktion |
 |---|---|---|
-| **iCloud-Schlüsselbund (empfohlen)** | Macs mit derselben Apple-ID | Apple überträgt die Daten automatisch (Ende-zu-Ende-verschlüsselt). Aktiviere die Funktion auf jedem Mac einmal unter Einstellungen > Speicherort. |
+| **iCloud-Schlüsselbund (empfohlen)** | Macs mit derselben Apple-ID | Apple überträgt die Daten automatisch (Ende-zu-Ende-verschlüsselt). Die Funktion ist standardmäßig aktiv. Zum Ausschalten: Einstellungen > Speicherort. |
 | Verschlüsselte Archivdatei (`1shot sync`) | Wenn du iCloud nicht nutzt oder Macs mit anderer Apple-ID hast | Eine verschlüsselte Datei liegt in einem Ordner oder Git-Repository. Ein Ordner-Sync-Tool oder Git überträgt die Datei. |
 
 Die verschlüsselte Archivdatei ist keine Echtzeit-Synchronisierung.

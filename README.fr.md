@@ -129,7 +129,7 @@ Les données restent uniquement dans le Trousseau du Mac de chaque utilisateur. 
 
 | Méthode | Cible | Fonctionnement |
 |---|---|---|
-| **Trousseau iCloud (recommandé)** | Mac du même compte Apple | Apple transfère les données automatiquement (chiffrement de bout en bout). Sur chaque Mac, activez l'option une fois dans Réglages > Emplacement de stockage. |
+| **Trousseau iCloud (recommandé)** | Mac du même compte Apple | Apple transfère les données automatiquement (chiffrement de bout en bout). L'option est activée par défaut. Pour la désactiver, utilisez Réglages > Emplacement de stockage. |
 | Fichier d'archive chiffré (`1shot sync`) | Sans iCloud, ou Mac d'un autre compte Apple | Placez un fichier chiffré dans un dossier ou un dépôt git. Un outil de synchronisation de dossier ou git transfère le fichier. |
 
 L'archive chiffrée n'est pas une synchronisation en temps réel.
