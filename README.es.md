@@ -67,10 +67,12 @@ flowchart LR
     S["① Guardar<br/>Botón 1shot<br/>junto al campo"] --> C["② Conectar<br/>1shot agent claude"] --> U["③ Usar<br/>El agente<br/>ejecuta 1shot auto"]
 ```
 
-**① Guardar.** Haz clic en un campo de inicio de sesión en el navegador. Junto al campo aparece un botón: **⇧⌘1 Guardar** en un sitio nuevo, **⇧⌘1 Escribir │ ⇧⌘2 Editar** en uno guardado. Pulsa **Guardar** y escribe el usuario y la contraseña.
+**① Guardar.** Haz clic en un campo de inicio de sesión en el navegador. Junto al campo aparece un botón con una fila por acción: **⇧⌘1 Guardar** y **⇧⌘9 Datos** en un sitio nuevo, **⇧⌘1 Escribir**, **⇧⌘2 Editar** y **⇧⌘9 Datos** en uno guardado. Pulsa **Guardar** y escribe el usuario y la contraseña.
 Otras opciones: el atajo ⇧⌘1, `1shot new` en la terminal, o la importación de CSV desde otra app.
 
 Si cambias la contraseña en el sitio, pulsa ⇧⌘2 o haz clic en **Editar** junto al campo de inicio de sesión y escribe la nueva contraseña. Si vuelves a pulsar ⇧⌘1 en el mismo formulario en menos de 90 segundos, 1shot pregunta si falló el inicio de sesión y ofrece cambiar la contraseña. 1shot no lee los valores escritos en la página. Por eso no detecta por sí solo que la contraseña cambió.
+
+**Datos personales.** En un formulario (por ejemplo, una solicitud de empleo), haz clic en un campo y pulsa ⇧⌘1 o ⇧⌘9. En el lugar del botón se abre la lista de datos personales del sitio. El dato que pide el campo está arriba. Haz clic en un dato para escribirlo. En un campo de inicio de sesión, ⇧⌘1 escribe el inicio de sesión. ⇧⌘9 siempre abre la lista. Los cuadros de búsqueda y otros campos que no son de inicio de sesión no muestran el botón de inicio de sesión.
 
 **② Conectar.** Instala en Claude Code el skill y las reglas de permisos.
 

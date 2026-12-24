@@ -1,40 +1,42 @@
-# 이용 약관 (Terms of Use)
+# Terms of Use
 
-> **Summary (English):** 1shot is proprietary software. You may download and use the released app for free under these terms. It is provided "as is" without warranty. You are responsible for how you use it, including following the terms of the sites and apps you log in to and the laws that apply to you.
+English · [한국어](TERMS.ko.md)
 
-시행일: 2026-11-05
+> This English text is a translation of the Korean original ([TERMS.ko.md](TERMS.ko.md)).
 
-## 1. 라이선스
+Effective date: 2026-11-05
 
-1shot은 독점 소프트웨어입니다. 저작권자는 itdar입니다. 배포된 1shot 앱은 이 약관에 따라 무료로 내려받아 쓸 수 있습니다. 소스 코드의 복사, 수정, 재배포, 판매는 허용하지 않습니다. 전문은 [LICENSE](LICENSE)에 있습니다. 0.8.5 이하 버전 중 MIT 라이선스로 공개된 사본은 그 라이선스를 따릅니다.
+## 1. License
 
-## 2. 보증 없음
+1shot is proprietary software. The copyright holder is itdar. You may download and use the released 1shot app for free under these terms. You may not copy, change, redistribute or sell the source code. The full text is in [LICENSE](LICENSE). Copies of versions 0.8.5 and earlier that were published under the MIT License follow that license.
 
-1shot은 "있는 그대로" 제공합니다. 개발자는 다음을 보증하지 않습니다.
+## 2. No warranty
 
-- 오류나 중단이 없음
-- 특정 목적에 맞음
-- 보안 침해, 데이터 손실, 계정 잠금이 생기지 않음
+1shot is provided "as is". The developer does not guarantee:
 
-## 3. 책임 제한
+- that it has no errors or interruptions
+- that it fits a particular purpose
+- that no security breach, data loss or account lock will occur
 
-법이 허용하는 범위에서, 개발자는 1shot 사용으로 생긴 직접, 간접, 우발적 손해에 책임지지 않습니다. 이 손해에는 계정 도용, 비밀번호 유출, 데이터 손실, 업무 중단이 포함됩니다.
+## 3. Limitation of liability
 
-## 4. 사용자의 책임
+To the extent the law allows, the developer is not liable for direct, indirect or incidental damages from the use of 1shot. These damages include account theft, password leaks, data loss and business interruption.
 
-- **비밀번호 관리:** 비밀번호와 동기화 암호는 사용자가 관리합니다. 동기화 암호를 잃으면 보관 파일을 열 수 없습니다. 개발자는 이것을 복구할 수 없습니다.
-- **자동화 규정 준수:** 일부 웹사이트, 게임, 서비스는 자동 입력이나 자동화 도구를 금지합니다. 사용자는 로그인하는 서비스의 약관을 확인하고 따라야 합니다.
-- **에이전트 사용:** LLM 에이전트에게 1shot을 맡기면, 에이전트가 한 행동의 책임은 사용자에게 있습니다. [SECURITY.md](SECURITY.md)의 남은 위험을 읽고 사용하세요.
-- **적법한 사용:** 사용자는 자신이 접근 권한을 가진 계정에만 1shot을 써야 합니다.
+## 4. Your responsibilities
 
-## 5. 서드파티
+- **Password management:** You manage your passwords and your sync password. If you lose the sync password, you cannot open the vault file. The developer cannot recover it.
+- **Following automation rules:** Some websites, games and services do not allow auto-typing or automation tools. You must check and follow the terms of the services you log in to.
+- **Agent use:** If you let an LLM agent use 1shot, you are responsible for the actions of the agent. Read the remaining risks in [SECURITY.md](SECURITY.md) before use.
+- **Lawful use:** Use 1shot only for accounts that you have the right to access.
 
-1shot은 오픈소스 라이브러리를 씁니다. 목록은 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 있습니다. Battle.net, Naver 같은 서비스 이름은 예시이고, 1shot은 그 회사들과 관계가 없습니다.
+## 5. Third parties
 
-## 6. 변경
+1shot uses open-source libraries. The list is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). Service names such as Battle.net and Naver are examples. 1shot has no relationship with those companies.
 
-약관을 바꾸면 이 파일과 릴리스 노트에 적습니다. 바뀐 뒤에도 계속 사용하면 바뀐 약관에 동의한 것으로 봅니다.
+## 6. Changes
 
-## 7. 문의
+If we change these terms, we write it in this file and in the release notes. If you continue to use 1shot after a change, you agree to the changed terms.
+
+## 7. Contact
 
 https://github.com/itdar/1shot-dist/issues

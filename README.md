@@ -12,7 +12,7 @@ brew install --cask itdar/tap/1shot
 ```
 
 - Requirements: Apple Silicon, macOS 14 or later
-- Direct download: Download the `.dmg` from [Releases](https://github.com/itdar/1shot-dist/releases/latest). Click **Install terminal command** in the app.
+- Direct download: Download the `.dmg` from [Releases](https://github.com/itdar/1shot-dist/releases/latest). Click **Install Terminal Command** in the app.
 - Permission: Go to System Settings > Privacy & Security > Accessibility. Turn on Terminal (or your agent app), 1shot, and 1shot-cli. If it does not work, run `1shot doctor` to see the permission state.
 
 ## Demo
@@ -56,6 +56,7 @@ sequenceDiagram
 | ✋ Check while typing | Stops at once if the focus moves to a different field |
 | 📝 Input log | Records when, where, and who typed. Detects tampering |
 | 📇 Personal info | Saves and fills contacts, online profiles, work, history, finance, country-specific items (for example, Korean housing subscription), and custom items |
+| 💻 Terminal passwords | Gives the password to ssh, sudo and git in the terminal, after it checks the program and the server. See "Terminal" in the [User guide](docs/USAGE.md) |
 | 🔄 Sync | Keeps Macs in step through iCloud Keychain or an encrypted file |
 
 1shot saves passwords in the macOS Keychain. It does not use the clipboard or command-line arguments.
@@ -67,10 +68,12 @@ flowchart LR
     S["① Save<br/>1shot button<br/>next to the login field"] --> C["② Connect<br/>1shot agent claude"] --> U["③ Use<br/>The agent<br/>runs 1shot auto"]
 ```
 
-**① Save.** Click a login field in the browser. A button appears next to the field: **⇧⌘1 Save** on a new site, **⇧⌘1 Type │ ⇧⌘2 Edit** on a saved one. Click **Save** and type the ID and password.
+**① Save.** Click a login field in the browser. A button appears next to the field, with one row per action: **⇧⌘1 Save** and **⇧⌘9 Info** on a new site, **⇧⌘1 Type**, **⇧⌘2 Edit** and **⇧⌘9 Info** on a saved one. Click **Save** and type the ID and password.
 Other ways: the ⇧⌘1 hotkey, `1shot new` in the terminal, or CSV import from another app.
 
 If you changed the password on the site, press ⇧⌘2 or click **Edit** next to the login field, then enter the new password. If you press ⇧⌘1 again on the same login form within 90 seconds, 1shot asks whether the login failed and offers to change the password. 1shot does not read the values typed in the page. It cannot find out the changed password by itself.
+
+**Personal info.** On a form (for example a job or housing application), click a field and press ⇧⌘1 or ⇧⌘9. The list of personal info for the site opens at the place of the button. The item that the field asks for is at the top. Click an item to type it. In a login field, ⇧⌘1 types the login. ⇧⌘9 always opens the list. Search boxes and other fields that are not login fields do not get the login button.
 
 **② Connect.** Install the skill and the permission rules in Claude Code.
 
@@ -99,6 +102,7 @@ On a two-step code page, `1shot auto` (and ⇧⌘1) types the code when the entr
 | `check`: check only | `import`, `import-logins`: import |
 | `list`: view item names | `sync`, `store`: sync and storage location |
 | `info list`, `info auto`, `info fill`, `info get`: type and read personal info (allowed items only) | `info set`, `info rm`: save personal info |
+| `run <id> -- <cmd>`: give a terminal password to ssh, sudo or git | `connect`: make ssh, sudo and git ask 1shot |
 
 The agent cannot pass Touch ID. So the agent cannot change settings or send the password out.
 
@@ -127,7 +131,7 @@ Data stays only in each user's Mac Keychain. 1shot has no server. To use the dat
 
 | Method | For | How it works |
 |---|---|---|
-| **iCloud Keychain (recommended)** | Macs with the same Apple account | Apple moves the data automatically (end-to-end encrypted). On each Mac, turn it on once in Settings > Storage location. |
+| **iCloud Keychain (recommended)** | Macs with the same Apple account | Apple moves the data automatically (end-to-end encrypted). On each Mac, turn it on once in Settings > Storage. |
 | Encrypted vault file (`1shot sync`) | When you do not use iCloud, or Macs with different Apple accounts | Puts one encrypted file in a folder or a git repository. A folder sync tool or git moves the file. |
 
 The encrypted vault file is not real-time sync.

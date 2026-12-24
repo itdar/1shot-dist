@@ -1,90 +1,93 @@
-# 1shot 사용 설명서
+# 1shot user guide
 
-짧은 소개는 [README](../README.md)에 있습니다.
+English · [한국어](USAGE.ko.md)
 
-## 설치
+A short introduction is in the [README](../README.md).
+
+## Install
 
 ```bash
 brew install --cask itdar/tap/1shot
 ```
 
-- `/Applications/1shot.app`(관리 UI)과 `1shot` 명령이 설치됩니다.
-- 요구 사항: Apple Silicon, macOS 14 이상
-- Developer ID로 서명하고 Apple 공증(notarization)을 받았습니다.
-- 비밀번호와 항목은 **앱 전용 보안 키체인**에 저장합니다. 다른 프로그램은 읽거나 바꿀 수 없습니다. 설정에서 **iCloud 키체인 동기화**를 켤 수 있습니다.
-- 손쉬운 사용 권한은 `1shot fill`을 실행하는 앱(Terminal, iTerm, 에이전트 실행 앱), 1shot, 1shot-cli에 필요합니다. 설정 위치: 시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용
+- This installs `/Applications/1shot.app` (the management UI) and the `1shot` command.
+- Requirements: Apple Silicon, macOS 14 or later
+- The app has a Developer ID signature and Apple notarization.
+- 1shot stores passwords and entries in an **app-only secure keychain**. Other programs cannot read or change them. In Settings, you can turn on **Sync through iCloud Keychain**.
+- Accessibility permission is necessary for the app that runs `1shot fill` (Terminal, iTerm, the app that runs your agent), for 1shot, and for 1shot-cli. Location: System Settings > Privacy & Security > Accessibility
 
-**직접 다운로드:** [Releases](https://github.com/itdar/1shot-dist/releases/latest)에서 `1shot-<버전>.dmg`를 받으세요.
+**Direct download:** Download `1shot-<version>.dmg` from [Releases](https://github.com/itdar/1shot-dist/releases/latest).
 
-1. dmg를 열고 `1shot.app`을 `Applications`로 끌어 놓습니다.
-2. 앱을 엽니다. 공증받은 앱이라 경고 없이 열립니다.
-3. 앱 왼쪽 아래의 **터미널 명령 설치**를 누릅니다. `/opt/homebrew/bin`(쓰기 가능할 때) 또는 `/usr/local/bin`(관리자 암호 필요)에 `1shot` 링크를 만듭니다.
+1. Open the dmg and drag `1shot.app` to `Applications`.
+2. Open the app. Apple notarized the app, so it opens with no warning.
+3. Click **Install Terminal Command** at the bottom left of the app. This makes a `1shot` link in `/opt/homebrew/bin` (when it is writable) or in `/usr/local/bin` (needs the administrator password).
 
-확인:
+Check:
 
 ```bash
 1shot doctor
 ```
 
-소스에서 빌드하려면 `./install.sh`를 실행하세요. 이 스크립트는 CLI만 `~/.local/bin/1shot`에 설치합니다. 코드 서명 인증서가 필요합니다(Xcode에 Apple ID로 한 번 로그인하면 생깁니다). 소스 빌드는 앱 전용 키체인 권한이 없어서 로그인 키체인과 서명된 항목 파일을 씁니다([SECURITY.md](../SECURITY.md) 참고).
+1shot keeps entries and passwords only in the app-only keychain. A build without the keychain entitlement (for example `cargo build`) does not run. Only `1shot doctor` runs, and it shows `keychain: MISSING`. To build from source, build the signed app with Xcode (`xcode/project.yml`).
 
-이전 버전(0.4 이하)에서 올리면 앱에 "이전 버전의 데이터" 배너가 뜹니다. **옮기기…**를 누르거나 `1shot migrate`를 실행하세요.
+## Management UI
 
-## 관리 UI
+Open `1shot.app`. You can also open it from the key icon in the menu bar. In Spotlight, you can find it with `1shot`, `원샷`, `1샷` or `1tit` (1샷 typed on a Korean keyboard in English mode), after you run the app once.
 
-`1shot.app`을 여세요. 메뉴 막대의 열쇠 아이콘에서도 열 수 있습니다. Spotlight에서는 `1shot`, `원샷`, `1샷`, `1tit`(한글 자판을 영문 상태로 친 1샷)으로 찾을 수 있습니다(앱을 한 번 실행한 뒤). `install.sh`로 CLI만 설치하면 앱이 없으므로 Spotlight에 나오지 않습니다.
+- Add, edit and delete entries. Click **Add > Login item** and the input screen opens at once. Enter the ID, target, user ID, password and authentication mode on one screen, then click **Save** once (Touch ID once for the entry and once for the password).
+- Target: an app (you can pick from the list of running apps), a web domain, or both
+- Save and delete passwords. The UI never shows a saved value again.
+- Help menu and About window: 1shot Help, Report a Problem…, Sponsor 1shot (GitHub Sponsors)
+- Authentication mode, field type check, app signature check (Team ID filled in automatically)
+- About window, update check, open at login, first-launch guide, settings backup/restore, Delete All Data, sync between devices
+- 7 languages: English, Korean, Spanish, French, German, Russian, Japanese (follows the system language. You can change it in Settings)
+- Copy the commands for the agent
+- **1shot button next to the field**: appears next to a login field in the browser. It shows one row per action, from top to bottom. On a saved site it shows **⇧⌘1 Type**, **⇧⌘2 Edit** and **⇧⌘9 Info**. On a site with no entry it shows **⇧⌘1 Save** and **⇧⌘9 Info**.
+  - A login field is a password field, a field near a password field, or a user ID field. A user ID field has a placeholder, label or id such as `id`, `user_id`, `email` or `아이디`. A user ID field counts only when a user ID is saved for the site.
+  - Fields that are not login fields, such as search boxes, do not get the login button. If a personal info item names the site, they get only the **⇧⌘9 Info** button.
+- **Type info** ⇧⌘9: opens the personal info list in any field. The list opens at the place of the button. Items for this site come first, then items for any site. The item that the field asks for (the pick of `info auto`) is at the top, marked **Suggested**. More than 8 items scroll. If no info is saved, the list shows one row that opens the personal info page of the 1shot window. The list closes when you move to another field, click ×, or press the hotkey again. ⇧⌘3 to ⇧⌘6 are not used: macOS uses them for screenshots.
+- **Login failure check**: if you press ⇧⌘1 again on the same login field within 90 seconds after typing, the menu "Did the login just fail?" appears. Pick **Change password…** or **Type again**.
+- **One hotkey** ⇧⌘1: in a login field, types the user ID or the password to fit the field. If there is no entry, it opens the save window. In other fields of a web page, it opens the personal info list. You can change it in Settings. Separate hotkeys are in "Advanced hotkeys" in Settings (off by default).
+  - When you press it, 1shot finds the entry that matches the current screen (app, web domain) and types. The most specific entry wins (app + domain > only one of them).
+  - If no entry matches, or several entries match at the same level, 1shot does not type and plays an alert sound. The result shows in the menu and in the Settings window.
+  - To use the hotkey, **1shot.app** needs accessibility permission ("Request Permission…" in the Settings window).
 
-- 항목 추가, 수정, 삭제. **추가 > 로그인 항목**을 누르면 입력 화면이 바로 열립니다. ID, 대상, 아이디, 비밀번호, 인증 방식을 한 화면에서 넣고 **저장**을 한 번 누릅니다(Touch ID는 항목과 비밀번호에 한 번씩).
-- 대상 선택: 앱(실행 중인 앱 목록에서 고를 수 있음), 웹 도메인, 또는 둘 다
-- 비밀번호 저장과 삭제. UI는 저장한 값을 다시 보여 주지 않습니다.
-- 도움말 메뉴와 정보 창: 도움말, 문제 신고, 1shot 후원하기(GitHub Sponsors)
-- 인증 모드, 칸 종류 검사, 앱 서명 확인(Team ID 자동 채움)
-- 정보 창, 업데이트 확인, 로그인 시 실행, 첫 실행 안내, 설정 백업/복원, 모든 데이터 삭제, 기기 간 동기화
-- 7개 언어: 영어, 한국어, 스페인어, 프랑스어, 독일어, 러시아어, 일본어 (시스템 언어를 따릅니다. 설정에서 바꿀 수 있습니다)
-- 에이전트가 실행할 명령 복사
-- **칸 옆 1shot 버튼**: 브라우저의 로그인 칸 옆에 붙습니다. 저장된 사이트는 **⇧⌘1 입력 │ ⇧⌘2 수정**, 없는 사이트는 **⇧⌘1 저장**으로 나옵니다. 아이디 칸이라도 옆에 비밀번호 칸이 있으면 나옵니다.
-- **로그인 실패 확인**: 입력한 뒤 90초 안에 같은 로그인 칸에서 ⇧⌘1을 다시 누르면 "방금 로그인이 안 됐나요?" 메뉴가 뜹니다. 비밀번호 바꾸기 또는 다시 입력을 고릅니다.
-- **단축키 하나** ⇧⌘1: 칸에 맞게 아이디나 비밀번호를 입력하고, 항목이 없으면 저장 창을 엽니다. 설정에서 바꿀 수 있습니다. 개별 단축키는 설정의 "고급 단축키"에 있습니다(기본 꺼짐).
-  - 누르면 지금 화면(앱, 웹 도메인)에 맞는 항목을 찾아서 입력합니다. 가장 구체적인 항목(앱 + 도메인 > 하나만)이 이깁니다.
-  - 맞는 항목이 없거나 같은 수준으로 여러 개면 입력하지 않고 경고음을 냅니다. 결과는 메뉴와 설정 창에 보입니다.
-  - 단축키를 쓰려면 **1shot.app**에 손쉬운 사용 권한이 필요합니다(설정 창의 "권한 요청…").
+## Use
 
-## 사용
-
-**1. 항목을 만듭니다.** 가장 쉬운 방법: 로그인 페이지를 열고 다음을 실행한 뒤 3초 안에 아이디 칸을 클릭하세요. 앱, 도메인, 코드 서명을 읽어서 항목을 만들고, 비밀번호를 묻습니다.
+**1. Make an entry.** The easiest way: open the login page, run the command below, then click the user ID field within 3 seconds. 1shot reads the app, the domain and the code signature, makes the entry, and asks for the password.
 
 ```bash
 1shot new
 ```
 
-앱에서는 칸 옆의 **1shot에 저장** 버튼을 쓰는 것이 가장 쉽습니다. 직접 적으려면 UI나 `~/.config/1shot/entries.yaml`(소스 빌드)을 씁니다. 비밀번호는 넣지 않습니다.
+In the app, the easiest way is the **Save** button next to the field. To write it by hand, use the UI or `1shot import --yaml`. Do not put the password in it.
 
 ```yaml
 entries:
   - id: battlenet
-    match: { app: net.battle.app, team: G847MC6JZ5, domain: account.battle.net }  # 번들 ID만 씁니다. 앱 항목은 team이 꼭 필요합니다
+    match: { app: net.battle.app, team: G847MC6JZ5, domain: account.battle.net }  # bundle ID only. App entries must have team
     user: me@example.com
     auth: none                       # none | biometric | password
-    field_check: false               # Battle.net(CEF)은 칸 종류를 알려 주지 않습니다
+    field_check: false               # Battle.net (CEF) does not tell the field type
   - id: naver
-    match: { domain: nid.naver.com } # 정확히 같은 호스트만, https만, 알려진 브라우저에서만
+    match: { domain: nid.naver.com } # exact host only, https only, known browsers only
     user: myid
     auth: biometric
 ```
 
-**2. 비밀번호를 저장합니다.** 사람이 UI나 터미널에서 직접 입력합니다. 화면에 표시되지 않습니다.
+**2. Save the password.** A human types it in the UI or in the terminal. It does not show on the screen.
 
 ```bash
 1shot add naver
 ```
 
-2단계 인증 코드(TOTP)도 쓰려면 인증 앱에 등록할 때 받은 비밀값(또는 `otpauth://` URI)을 저장합니다.
+To also use two-step verification codes (TOTP), save the secret (or the `otpauth://` URI) that you got when you added the account to an authenticator app.
 
 ```bash
 1shot add naver --otp
 ```
 
-**3. 입력합니다.** 에이전트가 실행할 명령입니다. 먼저 해당 칸을 클릭하세요. `auto`는 지금 화면에 맞는 항목을 스스로 찾습니다.
+**3. Type.** These are the commands for the agent. Click the field first. `auto` finds the entry that matches the current screen by itself.
 
 ```bash
 1shot auto user
@@ -92,177 +95,307 @@ entries:
 1shot auto otp
 ```
 
-**4. 에이전트를 연결합니다 (Claude Code).** skill과 권한 규칙을 설치합니다. 에이전트는 `auto`, `fill`, `check`만 쓸 수 있고, 설정을 바꾸는 명령과 설정·기록 파일 쓰기는 거부됩니다.
+**4. Connect the agent (Claude Code).** This installs the skill and the permission rules. The agent can use only `auto`, `fill` and `check`. Commands that change settings and writes to the settings and log files are denied.
 
 ```bash
-1shot agent claude --dry-run   # 바뀔 내용만 봅니다
+1shot agent claude --dry-run   # shows only the changes
 1shot agent claude
 ```
 
-| 명령 | 동작 |
+| Command | Action |
 |---|---|
-| `1shot add <id> [--stdin] [--otp]` | 비밀번호(또는 `--otp`: TOTP 비밀값)를 키체인에 저장합니다 (인증 필요) |
-| `1shot auto user\|pass\|otp` | 지금 화면에 맞는 항목을 찾아서 입력합니다. 에이전트와 단축키가 씁니다 |
-| `1shot fill <id> user\|pass\|otp` | 정한 항목으로 검사, 인증, 입력을 합니다 |
-| `1shot check <id> [user\|pass\|otp]` | 검사만 합니다. 입력하지 않습니다 |
-| `1shot capture [--wait N]` | 지금 포커스(앱, 서명, 페이지, 칸 종류)와 추천 항목을 JSON으로 보여 줍니다 |
-| `1shot new [<id>] [--wait N] [--user U]` | 지금 포커스로 항목을 만들고 비밀번호를 받습니다 (인증 필요) |
-| `1shot log [-n N] [--json]` | 입력 기록과 무결성 검사 결과를 보여 줍니다 |
-| `1shot log --clear` | 입력 기록을 모두 지웁니다 (인증 필요) |
-| `1shot agent claude [--dry-run]` | Claude Code skill과 권한 규칙을 설치합니다 |
-| `1shot info list \| fill <id> \| get <id>` | 개인정보 목록, 입력, 읽기 (아래 참고) |
-| `1shot info set <id> \| rm <id>` | 개인정보 저장과 삭제 (인증 필요) |
-| `1shot list` | 항목, 저장 여부, 보호 수준을 보여 줍니다 |
-| `1shot rm <id>` | 항목, 비밀번호, 인증 코드 비밀을 한 번에 지웁니다 (인증 1번) |
-| `1shot rm <id> --password` / `--otp` | 그 비밀만 지우고 항목은 남깁니다 (인증 필요) |
-| `1shot doctor` | 권한 상태와 현재 포커스 정보를 보여 줍니다 |
-| `1shot export` / `1shot import [--yaml]` | 항목을 읽고 씁니다 (UI가 씁니다, 비밀번호 없음). import는 인증이 필요합니다. 저장된 비밀이 새 곳에서 쓰이게 되면(입력 대상 변경, 개인정보 공개 규칙 완화, 새 도메인) 인증 창에 그 대상을 적습니다. 한 번에 5개를 넘으면 거부합니다 |
-| `1shot config approve` | 밖에서 고친 항목 파일을 승인합니다 (인증 필요). 인증 창에 저장된 비밀을 쓰는 대상을 적습니다 |
-| `1shot config rekey` | 서명 키를 새로 만들고 다시 서명합니다 (인증 필요) |
-| `1shot sync setup <폴더> \| push \| pull \| status \| off` | 기기 간 동기화 (아래 참고) |
-| `1shot store status` / `1shot store icloud on\|off` | 저장 위치와 iCloud 키체인 동기화 (인증 필요) |
-| `1shot migrate` | 이전 버전 데이터를 보안 키체인으로 옮깁니다 (인증 필요) |
-| `1shot reset` | 비밀번호, 내부 키, 항목 파일을 모두 지웁니다 (인증 필요) |
+| `1shot add <id> [--stdin] [--otp]` | Saves the password (or with `--otp`: the TOTP secret) in the keychain (needs authentication) |
+| `1shot auto user\|pass\|otp` | Finds the entry that matches the current screen and types. Agents and hotkeys use it |
+| `1shot fill <id> user\|pass\|otp` | Checks, authenticates and types with the given entry |
+| `1shot check <id> [user\|pass\|otp]` | Only checks. Does not type |
+| `1shot capture [--wait N]` | Shows the current focus (app, signature, page, field type) and a suggested entry as JSON |
+| `1shot new [<id>] [--wait N] [--user U]` | Makes an entry from the current focus and asks for the password (needs authentication) |
+| `1shot log [-n N] [--json]` | Shows the activity log and the integrity check result |
+| `1shot log --clear` | Clears the whole activity log (needs authentication) |
+| `1shot agent claude [--dry-run]` | Installs the Claude Code skill and permission rules |
+| `1shot info list \| fill <id> \| get <id>` | List, type and read personal info (see below) |
+| `1shot info set <id> \| rm <id>` | Save and delete personal info (needs authentication) |
+| `1shot list` | Shows entries, whether a password is saved, and the protection level |
+| `1shot rm <id>` | Deletes the entry, the password and the verification code secret at once (one authentication) |
+| `1shot rm <id> --password` / `--otp` | Deletes only that secret and keeps the entry (needs authentication) |
+| `1shot doctor` | Shows the permission state and the current focus |
+| `1shot export` / `1shot import [--yaml]` | Reads and writes entries (the UI uses them, no passwords). import needs authentication. When a stored secret will be used in a new place (typing target change, looser personal info reveal rule, new domain), the authentication prompt names that target. More than 5 at once is refused |
+| `1shot sync setup <folder> \| push \| pull \| status \| off` | Sync between devices (see below) |
+| `1shot store status` / `1shot store icloud on\|off` | Storage location and iCloud Keychain sync (needs authentication) |
+| `1shot reset` | Deletes all passwords, internal keys and the entries (needs authentication) |
 
-"인증 필요"는 Touch ID 또는 맥 암호입니다. 에이전트는 이 단계를 통과할 수 없습니다. 그래서 에이전트는 설정을 바꾸거나 비밀번호를 다른 곳으로 보낼 수 없습니다.
+"Needs authentication" means Touch ID or the Mac password. The agent cannot pass this step. So the agent cannot change settings or send passwords to a different place.
 
-### 항목 옵션
+### Entry options
 
-| 키 | 뜻 |
+| Key | Meaning |
 |---|---|
-| `match.app` | 맨 앞 앱의 번들 ID. 앱 이름은 비교하지 않습니다. `{mac: ..., win: ...}`도 됩니다 |
-| `match.team` | 앱의 코드 서명 Team ID, 또는 Apple 앱이면 `apple`. 위장 앱을 막습니다. **앱 항목에는 필수입니다** (없으면 입력을 거부합니다). Apple이 발급한 인증서(Developer ID, Mac App Store)의 Team ID만 인정합니다 |
-| `match.domain` | 포커스된 칸이 든 페이지의 정확한 호스트. `match.app`이 없으면 알려진 브라우저(Safari, Chrome, Edge, Firefox, Brave, Arc)에서만 입력합니다. 기본 포트(443)가 아닌 페이지는 `nas.example.com:5001`처럼 포트를 붙입니다. 포트를 적지 않은 항목은 다른 포트의 페이지에 입력하지 않습니다(localhost 제외) |
-| `match.path` | 페이지 경로 제한 (예: `/login`) |
-| `user` | 아이디 |
-| `auth` | `none`(기본) · `biometric` · `password`. 중요한 계정은 `biometric` 또는 `password`를 쓰세요(아래 보호 수준) |
-| `field_check` | 칸 종류 검사 (기본 `true`) |
-| `submit` | 비밀번호 입력 후 Return을 누릅니다 (기본 `false`) |
+| `match.app` | Bundle ID of the frontmost app. The app name is not compared. `{mac: ..., win: ...}` also works |
+| `match.team` | Team ID of the app's code signature, or `apple` for an Apple app. Stops fake apps. **Required for app entries** (without it, typing is refused). Only Team IDs from certificates that Apple issued (Developer ID, Mac App Store) are accepted |
+| `match.domain` | Exact host of the page that holds the focused field. Without `match.app`, 1shot types only in known browsers (Safari, Chrome, Edge, Firefox, Brave, Arc). For a page on a port that is not the default (443), add the port, as in `nas.example.com:5001`. An entry with no port does not type into a page on a different port. For `localhost`, `127.0.0.1` and `[::1]`, an entry with no port matches only the default port (443, or 80 for http). `1shot list` and `1shot doctor` show a note for such an entry |
+| `match.path` | Limits the page path (for example `/login`) |
+| `user` | User ID |
+| `auth` | `none` (default) · `biometric` · `password`. For important accounts, use `biometric` or `password` (see protection levels below) |
+| `field_check` | Field type check (default `true`) |
+| `submit` | Presses Return when the login is typed: after the password, or after the ID on a page with no password field (default `true`) |
 
-## 저장하며 입력
+## Save while you type
 
-브라우저 확장 없이, 로그인할 때 바로 저장합니다.
+Save at login time, with no browser extension.
 
-1. 1shot에 없는 사이트의 비밀번호 칸을 누르면 칸 옆에 **1shot에 저장** 버튼이 붙습니다.
-2. 버튼(또는 ⌥⌘1)을 누르면 칸 아래에 작은 창이 뜹니다. 사이트 대신 이 창에 아이디와 비밀번호를 치고 Return을 누릅니다.
-3. Touch ID 뒤에 1shot이 저장하고, 페이지에 대신 입력합니다.
+1. When you click the password field of a site that is not in 1shot, the **⇧⌘1 Save** button appears next to the field.
+2. Click the button (or press ⌥⌘1). A small window opens below the field. Type the user ID and password in this window, not in the site, and press Return.
+3. After Touch ID, 1shot saves them and types them into the page for you.
 
-- 회원가입: **강한 비밀번호 만들기**를 고르면 1shot이 만들어서 저장하고 입력합니다(확인 칸까지).
-- 비밀번호가 바뀌었으면 같은 창에서 **저장된 비밀번호 바꾸기**를 고릅니다.
-- macOS는 다른 앱이 사이트의 비밀번호 칸에 치는 값을 읽지 못하게 막습니다. 그래서 1shot은 사용자가 사이트에 직접 친 값을 저장하지 않고, 1shot 창에 친 값만 저장합니다.
+- Sign up: pick **Make a strong password (sign up)**. 1shot makes a password, saves it and types it (also into the confirm field).
+- If the password changed, pick **Replace the saved password** in the same window.
+- macOS does not let other apps read what you type into a site's password field. So 1shot does not save what you typed into the site directly. It saves only what you typed into the 1shot window.
 
-## 다른 앱에서 가져오기
+## Setup guide (first launch)
 
-앱의 **다른 앱에서 로그인 가져오기…**에서 Chrome, Edge, Safari/암호 앱, Firefox, 1Password, Bitwarden이 내보낸 CSV 파일을 고르세요. 목록을 확인하고 고른 뒤 Touch ID 한 번으로 가져옵니다. CSV 파일에는 비밀번호가 그대로 들어 있으니, 가져온 뒤 지우세요(앱이 휴지통으로 보낼지 묻습니다).
+On the first launch, 1shot shows a setup guide. You can skip each step and close the guide at any time. To see it again, go to **Settings > General > Setup guide > Show Again…**.
 
-## 개인정보 (양식 채우기)
+1. **Permissions**: Accessibility for 1shot and 1shot-cli, and the terminal command.
+2. **Import logins**: straight from a browser, or from a CSV export (see below).
+3. **App logins and shortcuts**: how to save from the 1shot button next to a login field, the shortcuts, and **Add a Login…** for an app.
+4. **Terminal**: `1shot connect git`, `1shot connect ssh` and `1shot connect sudo` (the Mac login password for sudo). This step shows only when your 1shot has the `connect` command.
+5. **Personal info**: the same screen as **Enter my info at once**.
+6. **AI agent**: installs the Claude Code skill and permission rules (`1shot agent claude`).
+7. **Finish**: sharing with other Macs (iCloud Keychain).
 
-주소, 전화번호, 학력, 경력, 자격증처럼 공개되면 곤란한 정보를 저장합니다. 에이전트는 **목록만** 봅니다. 값을 볼 수 있는지는 항목마다 정합니다.
+## Import from another app
+
+In the app, use **Import logins from another app…**. You see the list and pick the logins, then import with one Touch ID.
+
+**Straight from a browser (no CSV file).** Chrome, Edge, Brave, Arc, Vivaldi and Chromium are read directly. Click the browser name in the import window.
+
+1shot reads a temporary copy of the browser's password files ("Login Data" and "Login Data For Account" in each profile), so the browser can stay open. The copy is deleted at once. To decrypt the passwords, 1shot reads the browser's keychain item (for example "Chrome Safe Storage"). macOS asks whether 1shot-cli can read it: click **Allow**. Then Touch ID or your Mac password confirms the import. Only https web logins are imported. A login that is already saved (same host and user ID) is left out.
+
+**From a CSV file.** Export the passwords to a CSV file, then pick the file in the import window.
+
+| App | Export |
+|---|---|
+| Chrome | Settings > Passwords and autofill > Google Password Manager > Settings > Export passwords |
+| Safari / Passwords | macOS 15 or later: Passwords app > File > Export All Passwords to File… · macOS 14: Safari > File > Export > Passwords… |
+| Firefox | `about:logins` > … menu > Export Passwords… |
+| 1Password | File > Export > choose the account > file format CSV |
+| Bitwarden | File > Export vault > file format .csv (web vault: Tools > Export vault) |
+
+Apple Passwords (Safari) has no interface that lets another app read the saved passwords. Its data is in iCloud Keychain, which only Apple's apps can read. So the CSV export is the only way to bring them into 1shot.
+
+The CSV file contains the passwords as plain text, so delete it after import (the app offers to move it to the Trash). Empty the Trash too.
+
+## Personal info (form filling)
+
+Store information that you do not want to expose, such as address, phone number, education, career and certificates. The agent sees **only the list**. You decide for each item whether the agent can see the value.
 
 ```bash
-1shot info set addr --label "집 주소" --domain www.applyhome.co.kr   # 값은 터미널에서 묻습니다 (화면에 보이지 않음)
-1shot info set career --label "경력 요약" --reveal allow --stdin < career.txt
-1shot info list           # 에이전트용: id, 이름, 종류, 규칙만
-1shot info auto           # 에이전트용: 칸의 이름표를 읽고 맞는 항목(과 조각)을 골라 입력
-1shot info fill addr      # 에이전트용: 포커스된 칸에 입력
-1shot info get career     # 에이전트용: allow 항목만 출력 (ask는 Touch ID 뒤)
-1shot info get            # 에이전트용: allow 항목 전체를 JSON 하나로 출력
+1shot info set addr --label "Home address" --domain www.applyhome.co.kr   # asks for the value in the terminal (not shown on the screen)
+1shot info set career --label "Career summary" --reveal allow --stdin < career.txt
+1shot info list           # for agents: only id, name, kind and rule
+1shot info auto           # for agents: reads the field label, picks the matching item (and part), and types
+1shot info fill addr      # for agents: types into the focused field
+1shot info get career     # for agents: prints allow items only (ask items after Touch ID)
+1shot info get            # for agents: prints all allow items as one JSON
 ```
 
-| `reveal` | 에이전트 | 쓰임 |
+| `reveal` | Agent | Use for |
 |---|---|---|
-| `type` (기본) | 값을 볼 수 없음. `info fill`로 입력만 | 주소, 전화번호, 생년월일 |
-| `ask` | Touch ID 승인 뒤 `info get` | 가족 사항 |
-| `allow` | `info get`으로 읽음 | 경력, 자격증 (자기소개서 작성) |
+| `type` (default) | Cannot see the value. Can only type it with `info fill` | Address, phone number, birth date |
+| `ask` | `info get` after Touch ID approval | Family details |
+| `allow` | Reads it with `info get` | Career, certificates (for writing a cover letter) |
 
-- 입력 대상: 알려진 브라우저의 https 페이지에 있는 텍스트 칸, 비밀번호 칸, 목록(`select`), 라디오 버튼, 체크 박스. 날짜 선택기(`type=date`)는 지원하지 않습니다.
-- 목록: 1shot이 값을 입력해 옵션을 고르고, 고른 옵션이 값과 같은지 확인합니다. `03`과 `3월`처럼 숫자가 같으면 같은 값으로 봅니다.
-- 라디오 버튼: 값과 같은 이름의 버튼을 누릅니다. 체크 박스: 값이 `예`/`yes`/`1`이면 켜고, `아니오`/`no`/`0`이면 끕니다.
-- `--domain`을 정하면 그 사이트에만 승인 없이 입력합니다. 정하지 않으면 입력할 때마다 사이트 이름이 적힌 Touch ID 창이 뜹니다.
-- 일반 텍스트 칸에 입력한 값은 화면에 보입니다. 화면을 볼 수 있는 에이전트는 입력 뒤에 읽을 수 있습니다([SECURITY.md](../SECURITY.md) 남은 위험 10).
-- 앱의 **개인정보** 화면에서도 관리합니다.
+- Targets: text fields, password fields, lists (`select`), radio buttons and check boxes on https pages in known browsers. Date pickers (`type=date`) are not supported.
+- Lists: 1shot types the value to pick an option, then checks that the picked option is the same as the value. If the numbers are the same, as in `03` and `3월`, 1shot treats them as the same value.
+- Radio buttons: 1shot clicks the button whose name is the same as the value. Check boxes: on if the value is `예`/`yes`/`1`, off if it is `아니오`/`no`/`0`.
+- If you set `--domain`, 1shot types into that site only, with no approval. If you do not set it, a Touch ID window with the site name opens each time 1shot types.
+- A value typed into a normal text field shows on the screen. An agent that can see the screen can read it after typing ([SECURITY.md](../SECURITY.md) remaining risk 10).
+- You can also manage items in the **Personal info** screen of the app.
+- To type an item yourself: click a form field and press ⇧⌘1 or ⇧⌘9. Click an item in the list. The **Suggested** item at the top is typed with `info auto`. Other items are typed with `info fill <id>`.
 
-### 조각과 형식 (`--part`, `--format`)
+### Parts and formats (`--part`, `--format`)
 
-값의 종류(`kind`)가 조각을 정합니다. 종류를 정하지 않으면 id와 이름으로 추측합니다(`phone`, `birth`, "주민등록번호" 등). `1shot info set <id> --kind phone`으로 정할 수 있습니다.
+The kind of the value (`kind`) sets the parts. If you do not set the kind, 1shot guesses it from the id and name (`phone`, `birth`, "주민등록번호" and so on). You can set it with `1shot info set <id> --kind phone`.
 
-| `kind` | 조각 | 예 (값 `010-1234-5678`, `1990-01-02`, `900102-1234567`) |
+| `kind` | Parts | Example (values `010-1234-5678`, `1990-01-02`, `900102-1234567`) |
 |---|---|---|
-| `phone` | 3개 | `--part 2` → `1234` |
-| `date` | 3개 (년, 월, 일) | `--part 2` → `01`, `--part 2 --format nozero` → `1` |
-| `rrn` | 2개 (앞 6자리, 뒤 7자리) | `--part 2` → 뒤 7자리 (비밀번호 칸에도 입력) |
-| `text` | `-` `.` `/` 공백으로 나눈 조각 | |
+| `phone` | 3 | `--part 2` → `1234` |
+| `date` | 3 (year, month, day) | `--part 2` → `01`, `--part 2 --format nozero` → `1` |
+| `rrn` | 2 (first 6 digits, last 7 digits) | `--part 2` → last 7 digits (also typed into password fields) |
+| `text` | Parts split by `-` `.` `/` and spaces | |
 
-`--format`: `digits`(숫자만), `dash`, `dot`, `slash`, `space`, `plain`(구분 없음), `nozero`(앞의 0 빼기). 쉼표로 여러 개를 씁니다. 예: `1shot info fill birth --format dot,nozero` → `1990.1.2`.
+`--format`: `digits` (digits only), `dash`, `dot`, `slash`, `space`, `plain` (no separator), `nozero` (remove leading zeros). Separate several with commas. Example: `1shot info fill birth --format dot,nozero` → `1990.1.2`.
 
 ### `info auto`
 
-에이전트가 칸을 누르고 `1shot info auto`를 실행합니다. 1shot이 칸의 이름표, 설명, placeholder, 앞의 글자, 표 머리글, 요소 id를 읽고 항목을 고릅니다.
+The agent clicks a field and runs `1shot info auto`. 1shot reads the field label, description, placeholder, the text before the field, the table header and the element id, then picks an item.
 
-- `[010] - [1234] - [5678]`처럼 기호만 사이에 둔 칸 줄은 위치로 조각을 고릅니다. `[1990]년 [1]월 [2]일`도 같습니다.
-- "가운데 자리", "뒷자리", "연도" 같은 말이나 `hp2` 같은 id 숫자로도 조각을 고릅니다.
-- placeholder가 `YYYY.MM.DD`, `010-0000-0000`, "'-' 없이 숫자만"이면 그 형식으로 입력합니다.
-- 맞는 항목이 없거나 둘 이상이면 입력하지 않고 `fail: <이유>`와 후보를 돌려줍니다. 에이전트는 `info fill <id>`로 고릅니다.
-- `--dry-run`: 입력하지 않고 고른 결과만 보여 줍니다.
+- In a row of fields with only symbols between them, such as `[010] - [1234] - [5678]`, 1shot picks the part by position. The same applies to `[1990]년 [1]월 [2]일`.
+- Words such as "가운데 자리" (middle digits), "뒷자리" (last digits) and "연도" (year), or a number in the id such as `hp2`, also pick the part.
+- If the placeholder is `YYYY.MM.DD`, `010-0000-0000` or "'-' 없이 숫자만" (digits only, without '-'), 1shot types in that format.
+- If no item matches, or two or more match, 1shot does not type. It returns `fail: <reason>` and the candidates. The agent picks one with `info fill <id>`.
+- `--dry-run`: shows only the pick result. Does not type.
 
-브라우저가 `autocomplete`, `name`, `maxlength` 속성을 접근성 API로 알려 주지 않으므로 1shot은 이 속성을 쓰지 않습니다.
+Browsers do not give the `autocomplete`, `name` and `maxlength` attributes through the accessibility API, so 1shot does not use them.
 
-## 기기 간 동기화
+## Terminal (ssh, sudo, git)
 
-**같은 Apple ID의 맥끼리:** 첫 실행 안내나 설정 > 저장 위치에서 **iCloud 키체인으로 동기화**를 켜면 끝입니다.
+1shot can also give a password to a program in the terminal. The agent never sees the password. 1shot gives it only to the program that the entry names, after it checks that program.
 
-**그 밖의 경우:** 설정 > 기기 간 동기화의 마법사를 쓰세요. 첫 맥에서 **새로 시작**(폴더 선택, 복구 코드 보관), 다른 맥에서 **참여**(같은 폴더, 복구 코드)를 누릅니다. 그 뒤로는 자동으로 올리고 받습니다. 참여할 때는 설정, 받기, 첫 올리기에서 Touch ID를 한 번씩 묻습니다. 복구 코드의 **복사** 버튼은 이 Mac의 클립보드에만 넣고 30초 뒤 지웁니다.
-
-명령으로 할 때: 암호화한 보관 파일(`1shot-vault.age`) 하나를 공유 폴더에 둡니다. 폴더는 git 저장소, iCloud Drive, Dropbox, Syncthing 등 무엇이든 됩니다. 폴더가 git 저장소이면 pull, commit, push를 자동으로 합니다.
+**1. Make a terminal entry.** In the app: **+ > Terminal Entry (git, ssh, sudo)…**. Choose the kind, enter the server, user name and password, and keep **Also connect** on. One Touch ID (or Mac password) saves the entry and connects the tool (step 2). The setup guide has the same screen. A terminal entry has `match.terminal` and no app or domain. It never types into a window, and a window entry never goes to a terminal program. Other programs and scripts use the terminal:
 
 ```bash
-1shot sync setup ~/Library/Mobile\ Documents/com~apple~CloudDocs/1shot   # 기기마다 한 번, 같은 동기화 암호
-1shot sync push    # 이 기기의 항목과 비밀번호를 보관 파일로 (setup 뒤 한 번은 꼭 직접 실행)
-1shot sync pull    # 보관 파일을 이 기기로
+1shot new myserver --terminal --cmd ssh --host srv.example.com --user me
+1shot new github --terminal --cmd git --host github.com --user me   # the password is a personal access token
+1shot new mac --terminal --cmd sudo                                   # your Mac login password
+1shot new registry --terminal --cmd /usr/local/bin/docker             # other programs get a pin
 ```
 
-- 암호화: age (scrypt). 동기화 암호는 12자 이상이어야 합니다.
-- push와 pull은 인증이 필요합니다. 인증 창에 대상 폴더가 표시됩니다.
-- setup 뒤 첫 push는 직접 실행해야 합니다(Touch ID). 그 전에는 자동 올리기를 하지 않습니다.
-- 다른 기기가 마지막 pull 뒤에 보관 파일을 바꿨으면 push를 거부합니다(`--force`로 덮어쓰기). `--force`는 자동 올리기(`--auto`)와 함께 쓸 수 없습니다.
-- 앱의 설정 > 기기 간 동기화에서도 할 수 있습니다.
+Or with `1shot import --yaml`:
 
-## 동기화 방법 비교
+```yaml
+entries:
+  - id: myserver
+    match: { terminal: { cmd: ssh, host: srv.example.com } }   # host may have a port: srv.example.com:2222
+    user: me
+  - id: mac
+    match: { terminal: { cmd: sudo } }
+    auth: password                                             # required for sudo and su
+  - id: registry
+    match:
+      terminal:
+        cmd: /usr/local/bin/docker
+        pin: ABCDE12345                                        # apple | Team ID | sha256:<hex of the file>
+        args: [login, --password-stdin]                        # the command line must start with these
+```
 
-| 방법 | 대상 | 설정 |
+| Key | Meaning |
+|---|---|
+| `terminal.cmd` | `ssh`, `sudo`, `su`, `git`, or a full program path. Without `pin`, only Apple's `/usr/bin/ssh`, `/usr/bin/sudo`, `/usr/bin/su` and Apple's git (Command Line Tools or Xcode) are trusted |
+| `terminal.host` | ssh and git: the server. Required for them |
+| `terminal.pin` | For other programs: `apple`, a Team ID, or `sha256:<hex>` of the program file. A program update changes the hash: pin it again |
+| `terminal.script_pin` | `sha256:<hex>` of the script that a pinned interpreter (node, python) runs as its first argument |
+| `terminal.args` | The command line after the program must start with these words. Needed for `run --stdin` |
+
+**2. Use it. There are two ways.**
+
+**A. Connect the tools (once, needs Touch ID).** Then the tools ask 1shot by themselves.
+
+```bash
+1shot connect git     # git credential helper for the hosts of git entries
+1shot connect ssh     # SSH_ASKPASS (only where there is no terminal, as for agents)
+1shot connect sudo    # SUDO_ASKPASS: run `sudo -A <command>`
+1shot connect ssh --undo
+```
+
+- `connect git` writes `credential.https://<host>.helper` in `~/.gitconfig`. It also turns off the other helpers for that host (for example `osxkeychain`), because git gives the password to every helper after a login. Run it again after you add a git entry.
+- `connect ssh` and `connect sudo` write `~/.config/1shot/bin/askpass`, `~/.config/1shot/terminal.sh`, and one line in `~/.zshrc` (or `~/.bash_profile`). Open a new terminal or restart the agent after this.
+
+**B. Run the command through 1shot.** No setup is necessary.
+
+```bash
+1shot run myserver -- ssh me@srv.example.com uptime
+1shot run mac -- sudo -k softwareupdate -l
+1shot run github -- git push
+1shot run registry --stdin -- /usr/local/bin/docker login --password-stdin -u me registry.example.com
+```
+
+- 1shot starts the program on a new terminal. When the program asks for the password (input not shown, line by line), 1shot types the password one time. If the program asks again (wrong password), 1shot stops it.
+- The output of the program shows. The password does not. The exit code is the exit code of the program.
+- `--stdin` writes the password to the standard input of the program one time. It is only for pinned programs with `terminal.args`.
+- Give ssh a remote command. There is no terminal for an interactive shell.
+
+**Checks before the password leaves 1shot**
+
+1. The program file is Apple's tool, or matches `pin`. The running program is that file (the code hash that the kernel holds).
+2. The program was not started with variables that load other code (`DYLD_*`, `NODE_OPTIONS`, `PYTHONPATH` and so on). For git also `GIT_TRACE*`, `GIT_SSL_*`, `SSL_CERT_*`.
+3. ssh: the ssh process has exactly one connected TCP socket, to `host`. That socket is not on fd 0, 1 or 2. 1shot reads the ssh options like getopt does, also after the destination. `ProxyCommand`, `ProxyJump` and `-J` are refused.
+4. git: only Apple's `git-remote-https` gets the password, for an https URL on `host`. The TLS check is on (`http.sslVerify`, `http.sslCAInfo`, `http.curloptResolve`), no other credential helper is set for the host, and no git settings file changed after git started. `git credential fill` is refused.
+5. askpass and git-credential: the parent of 1shot is that program, and no other process can read the answer pipe. A changed `askpass` script that copies the answer is refused. The `askpass` script path must be absolute. These two modes accept only programs with the hardened runtime, library validation, or a platform binary.
+   - A pinned script that changed at or after the process start is refused.
+   - 1shot checks the running code with one `SecStaticCode` check and the kernel cdhash.
+   - Xcode git is accepted only at the `xcode-select -p` path or in root-owned folders. 1shot does not treat `/System/Volumes` as sealed.
+6. run: no other process can read the new terminal. The prompt asks for the user of the entry.
+7. The entry's `auth` (Touch ID or the Mac password). sudo and su entries must have `auth`.
+8. The activity log records every answer and every refusal, with the program and the host.
+
+**Limits:** Homebrew git is not supported for `connect git` and askpass (its `git-remote-https` is a different file). Homebrew tools and other pinned tools do not pass the askpass and git-credential check. Use `1shot run <id> -- <cmd>` for them. Do not pin a program that writes the password to a file the agent can read (for example `docker login` without a credential store writes `~/.docker/config.json`). See [SECURITY.md](../SECURITY.md).
+
+| Command | Action |
+|---|---|
+| `1shot run <id> [--stdin] -- <cmd> [args...]` | Starts the program and gives it the password of a terminal entry |
+| `1shot connect git\|ssh\|sudo [--undo]` | Makes the tool ask 1shot for passwords (needs authentication) |
+| `1shot new [<id>] --terminal --cmd <cmd> [--host H] [--user U]` | Makes a terminal entry. Other programs get a pin (needs authentication) |
+
+## Sync between devices
+
+**Macs with the same Apple ID:** Turn on **Sync through iCloud Keychain** in the first-launch guide or in Settings > Storage. Read the next section before you turn it on.
+
+**How iCloud mode works.** Each item has an iCloud copy and a copy for this Mac. 1shot uses the copy that matches the current mode.
+
+1. Turn on: 1shot adds the entries and passwords that are only on this Mac to iCloud. If iCloud has the same ID with other values, 1shot keeps the iCloud entry and password, deletes the value of this Mac, and shows those IDs. The entries of other Macs do not change. Then 1shot sets the mode and deletes the copies on this Mac.
+2. Turn off: 1shot copies the iCloud items to this Mac. Then 1shot sets the mode and keeps the iCloud copies. After that, this Mac ignores iCloud changes. Other Macs keep their iCloud copies.
+3. To remove items from iCloud, delete them on a Mac that is in iCloud mode. A delete in iCloud deletes the item on every Mac.
+4. If the change stops halfway, the old mode stays. Run the command again to finish.
+5. **Delete All Data** (`1shot reset`) with iCloud on deletes on every Mac. With iCloud off, it deletes only the data of this Mac, and the iCloud copies stay for the other Macs.
+6. The keychain reads fail while the Mac is locked. Automatic sync then fails and runs again later.
+
+**Other cases:** Use the wizard in Settings > Sync Between Devices. On the first Mac, click **Start new…** (pick a folder, keep the recovery code). On the other Macs, click **Join sync from another Mac…** (same folder, the recovery code). After that, 1shot uploads and downloads automatically. When you join, Touch ID asks once each for setup, download and the first upload. The **Copy** button for the recovery code puts it only on the clipboard of this Mac and clears it after 30 seconds.
+
+With commands: keep one encrypted vault file (`1shot-vault.age`) in a shared folder. The folder can be anything: a git repository, iCloud Drive, Dropbox, Syncthing and so on. If the folder is a git repository, 1shot runs pull, commit and push automatically. Automatic push uses `/usr/bin/git` with a clean environment and no hooks. It pushes `HEAD` to the upstream remote and branch of the current branch (`origin` when there is none), and only to the push address that a person approved at `sync setup` or in a Touch ID push.
+
+```bash
+1shot sync setup ~/Library/Mobile\ Documents/com~apple~CloudDocs/1shot   # once on each device, with the same sync password
+1shot sync push    # this device's entries and passwords to the vault file (run it yourself once after setup)
+1shot sync pull    # the vault file to this device
+```
+
+- Encryption: age (scrypt). The sync password must have 12 characters or more.
+- push and pull need authentication. The authentication prompt shows the target folder.
+- After setup, you must run the first push yourself (Touch ID). Before that, no automatic upload happens. After an upgrade, run one manual `1shot sync push` before automatic push works again. `1shot sync status` and the app tell you when this is necessary.
+- 1shot decides which file is newer with a generation counter and the file hash, not with clocks.
+- `sync pull` is all-or-nothing. If it fails, 1shot rolls back.
+- If another device changed the vault file after your last pull, push is refused (`--force` overwrites). `--force` cannot be used with automatic upload (`--auto`).
+- If the vault file in the folder is older than the last one this Mac saw, 1shot does not pull it. The app shows a warning and a **Replace with the data of this Mac…** button (`1shot sync push --force`).
+- The git remote must have exactly one push address.
+- You can also do this in Settings > Sync Between Devices in the app.
+
+## Sync methods compared
+
+| Method | For | Setup |
 |---|---|---|
-| iCloud 키체인 | 같은 Apple 계정의 Mac | 설정 > 저장 위치 > iCloud 키체인으로 동기화 |
-| 암호화 보관 파일 | git, iCloud Drive, Dropbox 등 아무 폴더 (다른 계정, 다른 OS 포함) | `1shot sync setup <폴더>` |
+| iCloud Keychain | Macs on the same Apple Account | Settings > Storage > Sync through iCloud Keychain |
+| Encrypted vault file | Any folder: git, iCloud Drive, Dropbox and so on (also other accounts and other OSes) | `1shot sync setup <folder>` |
 
-## 보호 수준 (macOS)
+## Protection levels (macOS)
 
 > [!IMPORTANT]
-> 기본값 `none`이면 에이전트가 사람 확인 없이 입력합니다. 1shot은 맞는 앱, 도메인, 칸에만 입력하지만, 이 검사가 속는 경우(남은 위험 참고)에는 사람이 막을 기회가 없습니다. 은행, 메일, 회사, 클라우드처럼 중요한 계정은 **`biometric`(Touch ID) 또는 `password`(Touch ID 또는 맥 암호)**로 바꾸세요. 앱에서는 항목의 **입력할 때 인증**에서 고릅니다.
+> With the default `none`, the agent types with no human check. 1shot types only into the matching app, domain and field. But when these checks are tricked (see the remaining risks), a human has no chance to stop it. For important accounts such as bank, email, work and cloud, change it to **`biometric` (Touch ID) or `password` (Touch ID or Mac password)**. In the app, pick it in **Authentication when typing** on the entry.
 
-| `auth` | 입력할 때 | 에이전트가 `security` 명령으로 직접 읽기 |
+| `auth` | When typing | Agent reads directly with the `security` command |
 |---|---|---|
-| `none` | 인증 없이 입력합니다 | 막힘 (키체인 암호 창이 뜸) |
-| `biometric` | Touch ID 인증 후 입력합니다 | 막힘 |
-| `password` | Touch ID 또는 맥 암호 인증 후 입력합니다 | 막힘 |
+| `none` | Types with no authentication | Blocked (keychain password prompt opens) |
+| `biometric` | Types after Touch ID authentication | Blocked |
+| `password` | Types after Touch ID or Mac password authentication | Blocked |
 
-## `fill` 순서
+## `fill` steps
 
-1. 단축키의 수정 키(⌃⌥⌘ 등)를 뗄 때까지 기다립니다.
-2. 맨 앞 앱의 번들 ID가 `match.app`과 같은지 확인합니다.
-3. 포커스된 칸이 들어 있는 웹 페이지(또는 iframe)의 URL이 `match.domain`과 같은지 확인합니다. 호스트와 포트가 모두 같아야 합니다.
-4. 코드 서명을 확인합니다. `match.team`이 있으면 그 팀, 도메인만 있는 항목이면 알려진 브라우저의 팀이어야 합니다. 인증서는 Apple이 발급한 것이어야 합니다. 위험한 실행 옵션(`--remote-debugging-port`, `--proxy-server` 등, 대시 개수 무관)으로 시작한 브라우저는 거부합니다.
-5. 칸 종류를 확인합니다. `pass`는 비밀번호 칸에만, `user`는 텍스트 칸에만, `otp`는 텍스트나 비밀번호 칸에만 입력합니다.
-6. `auth` 설정에 따라 인증합니다 (`pass`, `otp`).
-7. 키체인에서 값을 읽습니다. 사용자 상호작용은 끈 상태로 읽습니다.
-8. 2번부터 5번까지 다시 확인합니다. 인증 창 때문에 포커스가 바뀔 수 있기 때문입니다.
-9. 포커스된 칸을 잠그고 입력합니다. 글자마다 같은 칸인지 확인하고, 다른 앱으로 바뀌면 멈춥니다. 메모리에 있는 값을 지웁니다.
-10. 결과를 입력 기록에 남깁니다.
+1. Waits until you release the hotkey modifier keys (⌃⌥⌘ and so on).
+2. Checks that the bundle ID of the frontmost app is the same as `match.app`.
+3. Checks that the URL of the web page (or iframe) that holds the focused field is the same as `match.domain`. Both the host and the port must match.
+4. Checks the code signature. If `match.team` is set, it must be that team. For an entry with only a domain, it must be the team of a known browser. Apple must have issued the certificate. A browser started with dangerous launch options (`--remote-debugging-port`, `--proxy-server` and so on, any number of dashes) is refused.
+5. Checks the field type. `pass` goes only into password fields, `user` only into text fields, `otp` only into text or password fields.
+6. Authenticates as the `auth` setting says (`pass`, `otp`).
+7. Reads the value from the keychain, with user interaction turned off.
+8. Checks steps 2 to 5 again, because the authentication prompt can change the focus.
+9. Locks the focused field and types. For each character, it checks that the field is the same. If the focus moves to a different app, it stops. It clears the value from memory.
+10. Writes the result to the activity log.
 
-## 한계
+## Limits
 
-- 같은 사용자 계정의 악성 프로그램은 완전히 막지 못합니다. 이 도구는 사고를 막는 장치입니다.
-- 항목 파일은 서명되어 있습니다. 밖에서 고치면 승인할 때까지 1shot이 입력하지 않습니다. 그래도 에이전트에게 `~/.config/1shot/` 쓰기 권한은 주지 않는 것이 좋습니다.
-- 손쉬운 사용 API로 칸 정보를 주지 않는 앱도 있습니다. 그런 앱에서는 `field_check: false`를 설정하세요. 이 경우 칸 종류를 검사하지 않습니다.
-- 안티치트 프로그램은 가짜 키 입력을 거부할 수 있습니다.
-- Windows는 아직 지원하지 않습니다. 계획은 `PLAN.md`에 있습니다.
-
+- 1shot cannot fully stop malicious programs in the same user account. This tool is a safeguard against accidents.
+- Entries are in the app-only keychain. Other programs cannot read or change them.
+- Some apps do not give field information through the accessibility API. For those apps, set `field_check: false`. Then 1shot does not check the field type.
+- If a field reports the same wrong length two times after typing, 1shot stops the fill.
+- Anti-cheat programs can refuse synthetic key input.
+- Windows is not supported yet. The plan is in `PLAN.md`.
